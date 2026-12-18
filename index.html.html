@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Digital - Retailer Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fc;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #fff;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .balance-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      border: none;
+      color: #fff;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      margin-top: 60px;
+      flex: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 60px;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px 18px;
+      border-bottom: 1px solid #eef2f6;
+      margin-bottom: 14px;
+    }
+
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-info h4 {
+      font-size: 14px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .profile-info p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .live-chat-btn {
+      margin-top: auto;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    .live-chat-btn:hover {
+      background: #059669;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 260px;
+      padding: 28px;
+      flex: 1;
+    }
+
+    .page-header {
+      margin-bottom: 20px;
+    }
+
+    .page-header h2 {
+      font-size: 22px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Wallet Card */
+    .wallet-card {
+      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .wallet-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wallet-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .wallet-left h3 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .wallet-left p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .add-money-btn {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-money-btn:hover {
+      background: #059669;
+    }
+
+    /* Popular Services */
+    .services-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .services-header h3 {
+      font-size: 17px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .services-header p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .live-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .service-card.blue { border-top: 3px solid #3b82f6; }
+    .service-card.red { border-top: 3px solid #ef4444; }
+    .service-card.purple { border-top: 3px solid #8b5cf6; }
+    .service-card.green { border-top: 3px solid #10b981; }
+    .service-card.teal { border-top: 3px solid #14b8a6; }
+    .service-card.orange { border-top: 3px solid #f59e0b; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .popular-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .service-card h4 {
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .main {
+        margin-left: 0;
+        padding: 18px;
+      }
+      .wallet-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">Tech Digital</div>
+    <div class="topbar-right">
+      <div class="balance-badge">AVAILABLE BALANCE: ₹ <span id="balance">0.00</span></div>
+      <button class="icon-btn" title="Refresh" onclick="location.reload()">↻</button>
+      <button class="icon-btn" title="Notifications">🔔</button>
+      <button class="icon-btn" title="Profile">👤</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-box">
+        <div class="logo-circle">TD</div>
+        <div class="profile-info">
+          <h4>RAMESH NAIK</h4>
+          <p>Branch Code: 0171</p>
+          <span class="role-badge">RETAILER</span>
+        </div>
+      </div>
+
+      <ul class="menu">
+        <li><a href="#" class="active"><span>Dashboard</span></a></li>
+        <li><a href="#"><span>Download Software</span></a></li>
+        <li><a href="#"><span>Account</span><span>›</span></a></li>
+        <li><a href="#"><span>Payment Request</span><span>›</span></a></li>
+        <li><a href="#"><span>PAN & Services</span><span>›</span></a></li>
+        <li><a href="#"><span>Courier & Reports</span><span>›</span></a></li>
+        <li><a href="#"><span>User Management</span><span>›</span></a></li>
+      </ul>
+
+      <button class="live-chat-btn" onclick="alert('Tech Digital Live Chat support త్వరలోనే అందుబాటులో ఉంటుంది!')">
+        💬 Live Chat
+      </button>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <p>Welcome to your Tech Digital merchant workspace</p>
+      </div>
+
+      <!-- Merchant Wallet -->
+      <section class="wallet-card">
+        <div class="wallet-left">
+          <div class="wallet-icon">💳</div>
+          <div>
+            <h3>Merchant Wallet</h3>
+            <p>Add balance to continue processing applications and services</p>
+          </div>
+        </div>
+        <button class="add-money-btn" onclick="addMoney()">Add Money ₹</button>
+      </section>
+
+      <!-- Popular Services -->
+      <section>
+        <div class="services-header">
+          <div>
+            <h3>Popular Services</h3>
+            <p>Quick access to your business and financial services</p>
+          </div>
+          <span class="live-badge">LIVE SERVICES</span>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card blue" onclick="openService('Motor Insurance')">
+            <div class="card-top">
+              <div class="service-icon">🛡️</div>
+              <span class="popular-tag">POPULAR</span>
+            </div>
+            <h4>Motor Insurance</h4>
+            <p>2 Wheeler • 4 Wheeler • Health</p>
+          </div>
+
+          <div class="service-card red" onclick="openService('GST Registration')">
+            <div class="card-top">
+              <div class="service-icon">🧾</div>
+            </div>
+            <h4>GST Registration</h4>
+            <p>Apply for new GST registration</p>
+          </div>
+
+          <div class="service-card purple" onclick="openService('MSME / Udyam')">
+            <div class="card-top">
+              <div class="service-icon">🏢</div>
+            </div>
+            <h4>MSME / Udyam</h4>
+            <p>Udyam registration services</p>
+          </div>
+
+          <div class="service-card green" onclick="openService('FSSAI Registration')">
+            <div class="card-top">
+              <div class="service-icon">🍽️</div>
+            </div>
+            <h4>FSSAI Registration</h4>
+            <p>Food license registration</p>
+          </div>
+
+          <div class="service-card teal" onclick="openService('TAN Registration')">
+            <div class="card-top">
+              <div class="service-icon">📄</div>
+            </div>
+            <h4>TAN Registration</h4>
+            <p>Apply for TAN number online</p>
+          </div>
+
+          <div class="service-card orange" onclick="openService('Bajaj EMI Card')">
+            <div class="card-top">
+              <div class="service-icon">💳</div>
+            </div>
+            <h4>Bajaj EMI Card</h4>
+            <p>Instant EMI card application</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentBalance = 0;
+
+    function addMoney() {
+      const amount = prompt("ఎంత అమౌంట్ యాడ్ చేయాలి? (ఉదా: 500):");
+      const value = parseFloat(amount);
+      if (!isNaN(value) && value > 0) {
+        currentBalance += value;
+        document.getElementById("balance").textContent = currentBalance.toFixed(2);
+      }
+    }
+
+    function openService(name) {
+      alert(name + " సర్వీస్ ఓపెన్ చేయబడుతోంది (Tech Digital డెమో వెర్షన్).");
+    }
+  </script>
+</body>
+</html>
